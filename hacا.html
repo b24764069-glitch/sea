@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Alert</title>
+
+<style>
+body {
+    margin: 0;
+    background: #000000;
+    color: #00ff00;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#terminal {
+    padding: 20px;
+    font-size: 16px;
+    white-space: pre-line;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+#joke {
+    display: none;
+    text-align: center;
+    margin-top: 40vh;
+    font-size: 28px;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+<div id="joke"></div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "User";
+
+let text = `
+⚠ SECURITY WARNING FOR ${name} ⚠
+
+Accessing personal data...
+Extracting images...
+Activating camera...
+Accessing microphone...
+Initializing audio stream...
+Tracking GPS location...
+Latitude detected: 35.xxxxxx
+Longitude detected: 51.xxxxxx
+Satellite sync established...
+Device model detected...
+Operating system identified...
+Scanning installed applications...
+Analyzing network connections...
+Checking browser history...
+Reading cached files...
+Accessing storage directories...
+Scanning system registry...
+Compiling device fingerprint...
+Encrypting data packets...
+Uploading data to remote server...
+IP address identified...
+Connection secured...
+`;
+
+let i = 0;
+let speed = 20; // faster typing
+let terminal = document.getElementById("terminal");
+
+function typeWriter() {
+    if (i < text.length) {
+        terminal.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+
+// After 30 seconds
+setTimeout(function(){
+    terminal.style.display = "none";
+    const jokeDiv = document.getElementById("joke");
+    jokeDiv.innerHTML = "😂 بچه گلیم شوخی بود 😂";
+    jokeDiv.style.display = "block";
+}, 30000);
+
+</script>
+
+</body>
+</html>
